@@ -14,7 +14,7 @@
             padding: 20px;
         }
 
-        input, button {
+        input, select, button {
             width: 100%;
             padding: 12px;
             margin-top: 10px;
@@ -50,6 +50,22 @@
         placeholder="Email"
     >
 
+    <select id="plan">
+
+        <option value="free">
+            Free
+        </option>
+
+        <option value="pro">
+            Pro
+        </option>
+
+        <option value="enterprise">
+            Enterprise
+        </option>
+
+    </select>
+
     <button onclick="createUser()">
         Create User
     </button>
@@ -60,22 +76,25 @@
 
         async function createUser() {
 
-            const name = document.getElementById("name").value;
-            const email = document.getElementById("email").value;
+            const name =
+                document.getElementById("name").value;
+
+            const email =
+                document.getElementById("email").value;
+
+            const plan =
+                document.getElementById("plan").value;
 
             /*
-             * BUG:
+             * NEW FEATURE:
              *
-             * The new backend requires:
-             *
-             *     plan
-             *
-             * But this deployed frontend was never updated.
+             * Backend now requires "plan".
              */
 
             const payload = {
                 name: name,
-                email: email
+                email: email,
+                plan: plan
             };
 
             try {
