@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create User</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 80px auto;
+            padding: 20px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f2f2f2;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Create User</h1>
+
+    <input
+        id="name"
+        type="text"
+        placeholder="Name"
+    >
+
+    <input
+        id="email"
+        type="email"
+        placeholder="Email"
+    >
+
+    <button onclick="createUser()">
+        Create User
+    </button>
+
+    <div id="result"></div>
+
+    <script>
+
+        async function createUser() {
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+
+            /*
+             * BUG:
+             *
+             * The new backend requires:
+             *
+             *     plan
+             *
+             * But this deployed frontend was never updated.
+             */
+
+            const payload = {
+                name: name,
+                email: email
+            };
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:5000/api/create-user",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                const data = await response.json();
+
+                document.getElementById("result").textContent =
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+
+                document.getElementById("result").textContent =
+                    "Request failed: " + error;
+
+            }
+        }
+
+    </script>
+
+</body>
+</html>
